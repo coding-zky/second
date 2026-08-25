@@ -145,9 +145,8 @@ AI 代理在 `frontend/` 和 `backend/` 子模块中进行开发时，**必须�
 | 框架 | **Next.js 14+（App Router）** | 文件即路由，`app/` 目录结构，Server/Client Components |
 | 语言 | **TypeScript（严格模式）** | `strict: true`，禁止 `any` 类型 |
 | 样式 | **Tailwind CSS** | 原子化 CSS，与 Next.js 深度集成 |
-| 状态管理 | **Zustand** 或 React 内置（Context + useReducer） | 优先使用内置方案，复杂状态再引入 Zustand |
-| 数据请求 | **TanStack Query（React Query）** | 服务端状态管理，缓存与同步 |
-| 表单 | **React Hook Form + Zod** | 表单验证与类型安全 |
+| UI 组件 | **shadcn/ui** | 代码在本地完全可控，AI 能直接改源码，不是 npm 黑箱 |
+| 状态管理 | **Zustand** | 轻量级状态管理，API 简洁 |
 | 部署 | **Vercel** | 零配置部署，push 即上线 |
 
 ### 后端技术栈（`backend/` 子模块）

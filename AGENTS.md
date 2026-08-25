@@ -134,6 +134,51 @@ git submodule update --init --recursive
 - 子模块提交后，**必须**在主项目中更新 submodule 引用并一并提交
 - 禁止在主项目中直接修改子模块的文件而不更新引用
 
+## 技术选型约束
+
+AI 代理在 `frontend/` 和 `backend/` 子模块中进行开发时，**必须使用以下技术栈**，不得自行引入其他框架或语言。
+
+### 前端技术栈（`frontend/` 子模块）
+
+| 层 | 选型 | 说明 |
+|----|------|------|
+| 框架 | **Next.js 14+（App Router）** | 文件即路由，`app/` 目录结构，Server/Client Components |
+| 语言 | **TypeScript（严格模式）** | `strict: true`，禁止 `any` 类型 |
+| 样式 | **Tailwind CSS** | 原子化 CSS，与 Next.js 深度集成 |
+| 状态管理 | **Zustand** 或 React 内置（Context + useReducer） | 优先使用内置方案，复杂状态再引入 Zustand |
+| 数据请求 | **TanStack Query（React Query）** | 服务端状态管理，缓存与同步 |
+| 表单 | **React Hook Form + Zod** | 表单验证与类型安全 |
+| 部署 | **Vercel** | 零配置部署，push 即上线 |
+
+### 后端技术栈（`backend/` 子模块）
+
+| 层 | 选型 | 说明 |
+|----|------|------|
+| 框架 | **Spring Boot 3** | 企业级后端框架，注解驱动 |
+| 语言 | **Kotlin** | 语法简洁，与 TypeScript 风格接近，Spring Boot 3 官方一等支持 |
+| ORM | **Spring Data JPA + Hibernate** | 数据访问层，Repository 模式 |
+| 数据库 | **PostgreSQL** | 主数据库 |
+| 认证 | **Spring Security + JWT** | 认证鉴权，OAuth2 支持 |
+| API 文档 | **SpringDoc OpenAPI（Swagger）** | 自动生成 API 文档，便于前后端联调 |
+| 构建 | **Gradle（Kotlin DSL）** | 构建工具，`build.gradle.kts` |
+| 部署 | **Docker** | 容器化部署，配合 `docker-compose` 本地开发 |
+
+### 前后端协同规范
+
+- **API 契约**：后端通过 SpringDoc 自动生成 OpenAPI 规范，前端基于此生成 TypeScript 类型定义
+- **数据格式**：统一使用 JSON，日期时间格式为 ISO 8601（`yyyy-MM-dd'T'HH:mm:ss.SSSZ`）
+- **错误格式**：统一错误响应结构 `{ code, message, details }`
+- **CORS**：后端配置允许前端域名的跨域请求
+
+### 技术选型决策原则
+
+AI 代理在开发过程中遇到技术选择时，遵循以下优先级：
+
+1. **优先使用已选技术栈内的方案**，不得随意引入新的第三方库
+2. 如需引入新依赖，必须在 `proposal.md` 中说明理由并获得人工确认
+3. 优先使用框架内置功能，其次使用官方推荐的社区库
+4. 禁止引入已停止维护或 Star 数低于 1k 的库
+
 ## 文件结构
 
 ```
@@ -147,12 +192,15 @@ my-second-project/
 │   ├── specs/            # 系统需求
 │   ├── changes/          # 活跃变更
 │   └── config.yaml       # 配置
-├── frontend/             # [Submodule] 前端应用
-│   ├── src/              # 前端源代码
+├── frontend/             # [Submodule] Next.js 前端应用
+│   ├── app/              # Next.js App Router 页面
+│   ├── src/              # 前端源代码（components, hooks, utils 等）
 │   └── test/             # 前端测试文件
-├── backend/              # [Submodule] 后端服务
-│   ├── src/              # 后端源代码
-│   └── test/             # 后端测试文件
+├── backend/              # [Submodule] Spring Boot 后端服务
+│   ├── src/
+│   │   ├── main/kotlin/  # Kotlin 源代码
+│   │   └── test/kotlin/  # 后端测试文件
+│   └── build.gradle.kts  # Gradle 构建配置
 ├── src/                  # 主项目公共源代码
 ├── test/                 # 主项目公共测试文件
 ├── CLAUDE.md             # Claude Code 配置

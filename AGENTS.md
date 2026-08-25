@@ -90,6 +90,50 @@ openspec/
 5. 归档变更
 ```
 
+## 子模块架构
+
+本项目采用 **AIWorkSpace** 架构，通过 Git Submodule 将前端和后端拆分为独立仓库，统一管理。
+
+### 子模块说明
+
+| 子模块 | 路径 | 职责 |
+|--------|------|------|
+| `frontend` | `frontend/` | 前端应用：用户界面、交互逻辑、页面路由、状态管理、API 调用层 |
+| `backend` | `backend/` | 后端服务：API 接口、业务逻辑、数据模型、数据库操作、认证鉴权 |
+
+### 方法论约束
+
+**重要：** `frontend` 和 `backend` 虽然是独立仓库，但作为本项目的子模块，**必须严格遵循项目核心的 OpenSpec + Superpowers 方法论**：
+
+- **规范驱动**：任何功能开发前，必须在主项目的 `openspec/` 中创建对应的变更提案和规范
+- **测试驱动开发**：每个子模块内部必须执行 RED-GREEN-REFACTOR 循环
+- **Superpowers 技能**：所有必选技能（brainstorming、writing-plans、executing-plans 等）在子模块开发中同样适用
+
+### Submodule Git 工作流规范
+
+```
+# 1. 在子模块内进行开发和提交
+cd frontend/
+# ... 修改代码 ...
+git add -A && git commit -m "feat: 添加用户登录页面"
+
+# 2. 回到主项目，更新 submodule 引用
+cd ..
+git add frontend
+git commit -m "chore: 更新 frontend 子模块引用"
+
+# 3. 克隆项目时，需递归拉取子模块
+git clone --recurse-submodules <repo-url>
+
+# 4. 已有克隆中拉取子模块更新
+git submodule update --init --recursive
+```
+
+**关键规则：**
+- 子模块内的修改必须在子模块内提交，不能直接在主项目中提交子模块的变更
+- 子模块提交后，**必须**在主项目中更新 submodule 引用并一并提交
+- 禁止在主项目中直接修改子模块的文件而不更新引用
+
 ## 文件结构
 
 ```
@@ -103,8 +147,14 @@ my-second-project/
 │   ├── specs/            # 系统需求
 │   ├── changes/          # 活跃变更
 │   └── config.yaml       # 配置
-├── src/                  # 源代码
-├── test/                 # 测试文件
+├── frontend/             # [Submodule] 前端应用
+│   ├── src/              # 前端源代码
+│   └── test/             # 前端测试文件
+├── backend/              # [Submodule] 后端服务
+│   ├── src/              # 后端源代码
+│   └── test/             # 后端测试文件
+├── src/                  # 主项目公共源代码
+├── test/                 # 主项目公共测试文件
 ├── CLAUDE.md             # Claude Code 配置
 ├── .cursorrules          # Cursor 配置
 ├── AGENTS.md             # 多代理配置（本文件）

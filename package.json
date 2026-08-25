@@ -1,0 +1,24 @@
+{
+  "name": "my-second-project",
+  "version": "0.1.0",
+  "description": "基于 Harness + OpenSpec + Superpowers 方法论的 AI Coding 项目模板",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "test": "node --test test/**/*.test.js",
+    "lint": "echo 'TODO: 配置代码检查工具'"
+  },
+  "keywords": [
+    "ai-coding",
+    "openspec",
+    "superpowers",
+    "harness",
+    "tdd"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

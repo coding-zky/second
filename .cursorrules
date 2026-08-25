@@ -1,0 +1,114 @@
+# Cursor 规则配置
+
+## 项目上下文
+
+本项目使用 **Harness + OpenSpec + Superpowers** 方法论进行 AI 辅助开发。
+
+## 核心规则
+
+### 1. 规范驱动开发
+
+**编码前，先检查规范：**
+- 需求：`openspec/specs/`
+- 活跃变更：`openspec/changes/`
+- 每个变更包含：proposal.md、specs/、design.md、tasks.md
+
+**实现前：**
+1. 阅读相关规范
+2. 理解需求和场景
+3. 遵循设计文档
+4. 按照 tasks.md 实现
+
+### 2. 测试驱动开发（必选）
+
+**先写测试，没有例外：**
+
+```javascript
+// 步骤 1：RED - 写失败的测试
+it('应该处理有效输入', () => {
+  const result = myFunction('input');
+  expect(result).toBe('expected');
+});
+
+// 步骤 2：GREEN - 写最少的代码
+export function myFunction(input) {
+  return 'expected';
+}
+
+// 步骤 3：REFACTOR - 优化
+// 在测试通过的情况下改进代码
+```
+
+**测试要求：**
+- ✅ 正常流程已测试
+- ✅ 边界条件已测试
+- ✅ 错误处理已测试
+- ✅ 覆盖率 > 80%
+
+### 3. Superpowers 技能
+
+**流程大于提示词 - 遵循方法论：**
+
+**实现前：**
+- 使用 `brainstorming` 技能理清需求
+- 使用 `writing-plans` 技能拆分任务
+
+**实现中：**
+- 使用 `test-driven-development` 技能（RED-GREEN-REFACTOR）
+- 使用 `executing-plans` 技能按 tasks.md 执行
+
+**完成前：**
+- 使用 `verification-before-completion` 技能
+- 使用 `requesting-code-review` 技能自我审查
+
+**调试时：**
+- 使用 `systematic-debugging` 技能（4 阶段流程）
+
+### 4. 代码质量标准
+
+**命名：**
+- 函数：camelCase，描述性动词
+- 变量：camelCase，有意义的名称
+- 常量：UPPER_SNAKE_CASE
+- 文件：kebab-case
+
+**结构：**
+- 小而专注的函数（单一职责）
+- 复杂逻辑有清晰的注释
+- DRY（不要重复自己）
+- YAGNI（你不会需要它）
+
+### 5. Git 工作流
+
+**提交信息格式：**
+```
+type(scope): description
+
+feat(auth): add user registration endpoint
+fix(login): handle expired tokens correctly
+docs(readme): update installation instructions
+test(auth): add tests for password validation
+```
+
+## 文件组织
+
+```
+src/                    - 源代码
+test/                   - 测试文件（镜像 src/）
+openspec/               - 规范
+.qoder/                 - AI 开发技能
+```
+
+## 需要避免的反模式
+
+- ❌ 不写测试就写代码
+- ❌ 跳过头脑风暴/计划
+- ❌ 猜测而不是调试
+- ❌ 不验证就声称"完成"
+- ❌ 忽略规范
+
+## 参考资源
+
+- [OpenSpec](https://github.com/Fission-AI/OpenSpec)
+- [Superpowers](https://github.com/obra/superpowers)
+- [技能库](./.qoder/skills/README.md)

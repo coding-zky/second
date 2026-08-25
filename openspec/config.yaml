@@ -1,0 +1,28 @@
+# OpenSpec 配置
+# https://github.com/Fission-AI/OpenSpec
+
+# 项目元数据
+project:
+  name: my-second-project
+  version: 0.1.0
+  description: 基于 Harness + OpenSpec + Superpowers 的 AI Coding 项目模板
+
+# 配置文件控制哪些命令可用
+# 选项：default, expanded
+profile: default
+
+# 遥测设置
+telemetry:
+  enabled: false
+
+# 支持的 AI 工具
+# OpenSpec 会为每个工具生成对应的斜杠命令格式
+tools:
+  - claude-code
+  - cursor
+  - codex
+  - qoder
+
+# 规范组织方式
+# specs 按领域组织在 specs/ 目录中
+# changes 追踪在 changes/ 目录中

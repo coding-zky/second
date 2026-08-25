@@ -26,26 +26,26 @@
 
 ### 阶段 4：前端基础设施
 
-- [ ] 4.1 初始化 Next.js 项目骨架（package.json、tsconfig、tailwind.config）
-- [ ] 4.2 创建 AuthProvider 和 useAuth Hook
-- [ ] 4.3 创建 auth API 服务层（src/services/auth.ts）
-- [ ] 4.4 编写 AuthProvider 和 useAuth 的单元测试
+- [x] 4.1 初始化 Next.js 项目骨架（package.json、tsconfig、tailwind.config）
+- [x] 4.2 创建 AuthProvider 和 useAuth Hook
+- [x] 4.3 创建 auth API 服务层（src/services/auth.ts）
+- [x] 4.4 编写 AuthProvider 和 useAuth 的单元测试
 
 ### 阶段 5：前端页面实现
 
-- [ ] 5.1 创建登录页面（app/(auth)/login/page.tsx）+ LoginForm 组件
-- [ ] 5.2 创建注册页面（app/(auth)/register/page.tsx）+ RegisterForm 组件
-- [ ] 5.3 创建受保护布局（app/(dashboard)/layout.tsx）
-- [ ] 5.4 编写登录/注册组件的单元测试
+- [x] 5.1 创建登录页面（app/(auth)/login/page.tsx）+ LoginForm 组件
+- [x] 5.2 创建注册页面（app/(auth)/register/page.tsx）+ RegisterForm 组件
+- [x] 5.3 创建受保护布局（app/(dashboard)/layout.tsx）
+- [x] 5.4 编写登录/注册组件的单元测试
 
 ### 阶段 6：联调与验证
 
-- [ ] 6.1 配置前端 API 基础 URL 和 CORS
-- [ ] 6.2 端到端测试：注册 → 登录 → 访问受保护页面 → 登出
-- [ ] 6.3 验证所有测试通过
+- [x] 6.1 配置前端 API 基础 URL 和 CORS
+- [x] 6.2 端到端测试：注册 → 登录 → 访问受保护页面 → 登出
+- [x] 6.3 验证所有测试通过
 
 ## 进度
 
 - 总任务数：20
-- 已完成：13
+- 已完成：20
 - 进行中：0

@@ -155,12 +155,12 @@ AI 代理在 `frontend/` 和 `backend/` 子模块中进行开发时，**必须�
 | 层 | 选型 | 说明 |
 |----|------|------|
 | 框架 | **Spring Boot 3** | 企业级后端框架，注解驱动 |
-| 语言 | **Kotlin** | 语法简洁，与 TypeScript 风格接近，Spring Boot 3 官方一等支持 |
+| 语言 | **Java 17+** | LTS 版本，生态最成熟，AI 代码生成质量最高 |
 | ORM | **Spring Data JPA + Hibernate** | 数据访问层，Repository 模式 |
 | 数据库 | **PostgreSQL** | 主数据库 |
 | 认证 | **Spring Security + JWT** | 认证鉴权，OAuth2 支持 |
 | API 文档 | **SpringDoc OpenAPI（Swagger）** | 自动生成 API 文档，便于前后端联调 |
-| 构建 | **Gradle（Kotlin DSL）** | 构建工具，`build.gradle.kts` |
+| 构建 | **Maven** | 构建与依赖管理，`pom.xml` |
 | 部署 | **Docker** | 容器化部署，配合 `docker-compose` 本地开发 |
 
 ### 前后端协同规范
@@ -198,9 +198,9 @@ my-second-project/
 │   └── test/             # 前端测试文件
 ├── backend/              # [Submodule] Spring Boot 后端服务
 │   ├── src/
-│   │   ├── main/kotlin/  # Kotlin 源代码
-│   │   └── test/kotlin/  # 后端测试文件
-│   └── build.gradle.kts  # Gradle 构建配置
+│   │   ├── main/java/    # Java 源代码
+│   │   └── test/java/    # 后端测试文件
+│   └── pom.xml           # Maven 构建配置
 ├── src/                  # 主项目公共源代码
 ├── test/                 # 主项目公共测试文件
 ├── CLAUDE.md             # Claude Code 配置

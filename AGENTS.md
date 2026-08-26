@@ -156,11 +156,11 @@ AI 代理在 `frontend/` 和 `backend/` 子模块中进行开发时，**必须�
 | 框架 | **Spring Boot 3** | 企业级后端框架，注解驱动 |
 | 语言 | **Java 17+** | LTS 版本，生态最成熟，AI 代码生成质量最高 |
 | ORM | **Spring Data JPA + Hibernate** | 数据访问层，Repository 模式 |
-| 数据库 | **PostgreSQL** | 主数据库 |
+| 数据库 | **MySQL 8+** | 主数据库，AI训练数据最多，SQL生成质量最高 |
 | 认证 | **Spring Security + JWT** | 认证鉴权，OAuth2 支持 |
 | API 文档 | **SpringDoc OpenAPI（Swagger）** | 自动生成 API 文档，便于前后端联调 |
 | 构建 | **Maven** | 构建与依赖管理，`pom.xml` |
-| 部署 | **Docker** | 容器化部署，配合 `docker-compose` 本地开发 |
+| 迁移 | **Flyway** | 纯SQL文件管理数据库版本，AI生成DDL直接当Migration，不加抽象层 |
 
 ### 前后端协同规范
 
